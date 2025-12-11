@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Delivery Details</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+}
+
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-control {
+    border-radius: 5px;
+}
+
+.btn-dark {
+    width: 17%;
+    padding: 10px;
+    font-size: 16px;
+}
+
+.error {
+    color: red;
+    font-size: 14px;
+}
+</style>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white shadow sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Pickle Shop</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    
+                    <li class="nav-item"><a class="nav-link" href="offer.html">Offers & Promotions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="track-order.html">Track Your Order</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">Cart <span id="cart-count">(0)</span></a>
+                    </li>
+                </ul>
+                
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <h2>Delivery Address</h2>
+        <form id="deliveryForm">
+            <input type="text" class="form-control mb-2" id="name" placeholder="Full Name" required>
+            <span class="error" id="nameError"></span>
+
+            <input type="text" class="form-control mb-2" id="contact" placeholder="Contact Number" required>
+            <span class="error" id="contactError"></span>
+
+            <input type="text" class="form-control mb-2" id="house" placeholder="House No, Road Name/Area" required>
+            <span class="error" id="houseError"></span>
+
+            <input type="text" class="form-control mb-2" id="city" placeholder="City" required>
+            <span class="error" id="cityError"></span>
+
+            <input type="text" class="form-control mb-2" id="state" placeholder="State" required>
+            <span class="error" id="stateError"></span>
+
+            <input type="text" class="form-control mb-2" id="pincode" placeholder="Pin Code" required>
+            <span class="error" id="pincodeError"></span>
+
+            <button type="button" class="btn btn-dark" onclick="iteams()">Go to Orders </button>
+           
+            
+        </form>
+    </div>
+
+    
+
+    <script>
+       document.addEventListener("DOMContentLoaded", function () {
+    // Attach event listeners to inputs for real-time validation
+    document.getElementById("contact").addEventListener("input", validateContact);
+    document.getElementById("pincode").addEventListener("input", validatePincode);
+    document.getElementById("name").addEventListener("input", validateName);
+    document.getElementById("house").addEventListener("input", validateHouse);
+    document.getElementById("city").addEventListener("input", validateCity);
+    document.getElementById("state").addEventListener("input", validateState);
+});
+
+function validateName() {
+    let name = document.getElementById("name").value.trim();
+    if (!/^[a-zA-Z\s]{3,}$/.test(name)) {
+        document.getElementById("nameError").innerText = "Enter a valid name (at least 3 letters)";
+    } else {
+        document.getElementById("nameError").innerText = "";
+    }
+}
+
+function validateContact() {
+    let contact = document.getElementById("contact").value.trim();
+    if (!/^\d{10}$/.test(contact)) {
+        document.getElementById("contactError").innerText = "Enter a valid 10-digit contact number";
+    } else {
+        document.getElementById("contactError").innerText = "";
+    }
+}
+
+function validateHouse() {
+    let house = document.getElementById("house").value.trim();
+    if (house.length < 3) {
+        document.getElementById("houseError").innerText = "Enter a valid house number";
+    } else {
+        document.getElementById("houseError").innerText = "";
+    }
+}
+
+function validateCity() {
+    let city = document.getElementById("city").value.trim();
+    if (!/^[a-zA-Z\s]+$/.test(city)) {
+        document.getElementById("cityError").innerText = "Enter a valid city name";
+    } else {
+        document.getElementById("cityError").innerText = "";
+    }
+}
+
+function validateState() {
+    let state = document.getElementById("state").value.trim();
+    if (!/^[a-zA-Z\s]+$/.test(state)) {
+        document.getElementById("stateError").innerText = "Enter a valid state name";
+    } else {
+        document.getElementById("stateError").innerText = "";
+    }
+}
+
+function validatePincode() {
+    let pincode = document.getElementById("pincode").value.trim();
+    if (!/^\d{6}$/.test(pincode)) {
+        document.getElementById("pincodeError").innerText = "Enter a valid 6-digit pin code";
+    } else {
+        document.getElementById("pincodeError").innerText = "";
+    }
+}
+function iteams() {
+            window.location.href = "iteams.html";
+        }
+function proceedToPayment() {
+    let isValid = true;
+
+    // Manually trigger validation before proceeding
+    validateName();
+    validateContact();
+    validateHouse();
+    validateCity();
+    validateState();
+    validatePincode();
+
+    // Check if any error messages exist
+    if (document.getElementById("nameError").innerText ||
+        document.getElementById("contactError").innerText ||
+        document.getElementById("houseError").innerText ||
+        document.getElementById("cityError").innerText ||
+        document.getElementById("stateError").innerText ||
+        document.getElementById("pincodeError").innerText) {
+        isValid = false;
+    }
+
+    if (isValid) {
+        alert("Address successfully submitted! Proceeding to payment...");
+        window.location.href = "Buy it.html"; // Redirect to the payment page
+    }
+}
+
+
+       /* function proceedToPayment() {
+            let form = document.getElementById('deliveryForm');
+            if (!form.checkValidity()) {
+                alert("Please fill all details!");
+                return;
+            }
+
+            let address = {
+                name: document.getElementById('name').value,
+                contact: document.getElementById('contact').value,
+                house: document.getElementById('house').value,
+                city: document.getElementById('city').value,
+                state: document.getElementById('state').value,
+                pincode: document.getElementById('pincode').value
+            };
+
+            localStorage.setItem('address', JSON.stringify(address));
+            window.location.href = "payment.html";
+        }*/
+       
+        function addToCart() {
+        let product = {
+            name: "checkout",
+            weight: document.getElementById('weight').options[document.getElementById('weight').selectedIndex].text,
+            quantity: document.getElementById('quantity').value,
+            price: document.getElementById('price').innerText
+        };
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        cart.push(product);
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        updateCartCount();
+        alert(`Added ${product.quantity} item(s) of ${product.name} to your cart!`);
+    }
+
+    function updateCartCount() {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        document.getElementById('cart-count').innerText = `(${cart.length})`;
+    }
+
+    document.addEventListener('DOMContentLoaded', updateCartCount);
+
+    function buyNow() {
+        window.location.href = "Buy it.html"; // Redirect to checkout page
+    }
+    function iteams() {
+    let isValid = true;
+
+    // Trigger all validation functions
+    validateName();
+    validateContact();
+    validateHouse();
+    validateCity();
+    validateState();
+    validatePincode();
+
+    // Check if any error messages exist
+    if (document.getElementById("nameError").innerText ||
+        document.getElementById("contactError").innerText ||
+        document.getElementById("houseError").innerText ||
+        document.getElementById("cityError").innerText ||
+        document.getElementById("stateError").innerText ||
+        document.getElementById("pincodeError").innerText) {
+        isValid = false;
+    }
+
+    if (isValid) {
+        window.location.href = "iteams.html"; // Redirect if all inputs are valid
+    } else {
+        alert("Please fill in all details correctly before proceeding!");
+    }
+}
+
+       
+       
+    </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Pickle Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-white shadow sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Pickle Shop</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          
+          <li class="nav-item"><a class="nav-link" href="offer.html">Offers & Promotions</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="track-order.html">Track Your Order</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">Cart <span id="cart-count">(0)</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container mt-5">
+    <h2>About Us</h2>
+    <p>Welcome to <strong>Pickle Shop</strong>, your go-to destination for authentic, homemade pickles and spice powders. Every product we offer is crafted with love and care, using traditional methods to ensure rich flavors and premium quality.</p>
+    
+    <h3>Our Story</h3>
+    <p>Our journey began with a simple passion for making homemade pickles that remind everyone of the authentic taste of home. Using recipes passed down through generations, we ensure that every jar is packed with freshness, tradition, and love.</p>
+    
+    <h3>Why Choose Us?</h3>
+    <ul>
+      <li><strong>100% Homemade:</strong> Every pickle and spice powder is prepared in our home kitchen, ensuring no preservatives or artificial flavors.</li>
+      <li><strong>Premium Ingredients:</strong> We use hand-picked fresh ingredients and high-quality spices to bring you the best flavors.</li>
+      <li><strong>Hygienic Preparation:</strong> We follow a step-by-step process to maintain cleanliness and ensure safety in our homemade food preparation.</li>
+      <li><strong>Traditional Taste:</strong> Our pickles and powders are made with authentic recipes, giving you the taste of homemade food.</li>
+    </ul>
+    
+    <h3>Our Process</h3>
+    <p>We follow a step-by-step method to create our pickles and powders:</p>
+    <ol>
+      <li><strong>Selection of Ingredients:</strong> We handpick fresh vegetables, meats, and spices to maintain high quality.</li>
+      <li><strong>Cleaning & Preparation:</strong> Ingredients are thoroughly cleaned, dried, and cut as per traditional methods.</li>
+      <li><strong>Marination & Seasoning:</strong> Our pickles undergo a careful marination process using high-quality oils and spices.</li>
+      <li><strong>Aging Process:</strong> We allow our pickles to mature naturally for a rich, deep flavor.</li>
+      <li><strong>Packaging with Care:</strong> Once ready, we pack them in airtight, hygienic containers to maintain freshness.</li>
+    </ol>
+    
+    <h3>Our Specialties</h3>
+    <p>We offer a variety of homemade pickles and powders, including:</p>
+    <ul>
+      <li>Veg Pickles – Avakaya, Tomato, Lemon, etc.</li>
+      <li>Non-Veg Pickles – Chicken, Mutton, Prawns, and more.</li>
+      <li>Spice Powders – Chilli Powder, Turmeric Powder, Nuvvula Podi, and more.</li>
+    </ul>
+    
+    <h3>Contact Us</h3>
+    <p>We are happy to bring you the best homemade flavors! If you have any questions or custom requests, feel free to <a href="contact.html">contact us</a>.</p>
+  </div>
+  <script>
+    function addToCart() {
+            let product = {
+                name: "about",
+                weight: document.getElementById('weight').options[document.getElementById('weight').selectedIndex].text,
+                quantity: document.getElementById('quantity').value,
+                price: document.getElementById('weight').value
+            };
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push(product);
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            updateCartCount();
+            alert(`Added ${product.quantity} item(s) to your cart!`);
+        }
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            document.getElementById('cart-count').innerText = `(${cart.length})`;
+        }
+
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+
+        function buyNow() {
+        window.location.href = "Buy it.html"; // Redirect to checkout page
+    }
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
+  </script>
+

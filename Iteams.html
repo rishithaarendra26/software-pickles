@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Now</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .container-main {
+            max-width: 600px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        img{
+            height: 200px;
+            width: 200px;
+            object-fit: cover;
+        }
+        h2 {
+            text-align: center;
+            font-size: 22px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .cart-items {
+            margin: 15px 0;
+        }
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            font-size: 16px;
+            color: #555;
+        }
+        .item:last-child {
+            border-bottom: none;
+        }
+        .total {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: right;
+            padding: 15px 0;
+            color: #000;
+            border-top: 2px solid #333;
+            margin-top: 15px;
+        }
+        .btn-pay {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: black;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        .btn-pay:hover {
+            background-color: black;
+        }
+        .payment-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 25px;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            z-index: 1000;
+        }
+        .payment-options {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 15px;
+        }
+        .payment-option {
+            width: 45%;
+            font-size: 16px;
+            padding: 10px;
+            background-color: chocolate;
+            
+            border-radius: 5px;
+            border: 1px solid #007bff;
+            background: white;
+            cursor: pointer;
+        }
+        .payment-option:hover {
+            background: #007bff;
+            color: white;
+        }
+        .payment-popup img {
+            width: 150px;
+            margin-bottom: 15px;
+        }
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+        .close-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white shadow sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Pickle Shop</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="offer.html">Offers & Promotions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                    
+                    <li class="nav-item"><a class="nav-link" href="track-order.html">Track Your Order</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">Cart <span id="cart-count">(0)</span></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container-main">
+        <h2> Order Iteams</h2>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="total" id="totalAmount">Total: ₹0</div>
+        <button class="btn-pay" id="proceedToPay" onclick="proceedToPayment()">Proceed to Pay</button>
+    </div>
+
+   <!-- <div class="popup-overlay" id="popupOverlay"></div> 
+    <div class="payment-popup" id="paymentPopup">
+        <h3>Select Payment Method</h3>
+        <div class="payment-options">
+            <button class="payment-option" id="debitCard">Debit Card</button>
+            <button class="payment-option" id="creditCard">Credit Card</button>
+        </div>
+        <h3>Scan to Pay</h3>
+        <img src="image/Qr code image.jpg" alt="QR Code">
+        <p>Or choose another payment method</p>
+        <button class="close-btn" id="closePopup">Close</button>
+    <!-- </div> -->
+
+    <script>
+        
+        document.addEventListener("DOMContentLoaded", function() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let cartContainer = document.getElementById("cartItems");
+            let totalAmount = document.getElementById("totalAmount");
+            let total = 0;
+        
+            // Create an object to merge duplicate products based on name
+            let mergedCart = {};
+        
+            cart.forEach(item => {
+                let key = item.name; // Use name as the unique identifier
+                let price = parseFloat(item.price) || 0;
+                let quantity = parseInt(item.quantity) || 0;
+        
+                if (mergedCart[key]) {
+                    // If product already exists, increase the quantity
+                    mergedCart[key].quantity += quantity;
+                } else {
+                    // Otherwise, add the product to mergedCart
+                    mergedCart[key] = { ...item, quantity: quantity };
+                }
+            });
+        
+            // Now display the merged cart items
+            Object.values(mergedCart).forEach(item => {
+                let price = parseFloat(item.price) || 0;
+                let quantity = parseInt(item.quantity) || 0;
+        
+                let itemElement = document.createElement("div");
+                itemElement.classList.add("item");
+                itemElement.innerHTML = `
+                    <span>${item.name} (${item.weight})</span>
+                    <span>Qty: ${quantity} | ₹${(price * quantity).toFixed(2)}</span>
+                `;
+                cartContainer.appendChild(itemElement);
+                total += price * quantity;
+            });
+        
+            totalAmount.innerHTML = `Total: ₹${total.toFixed(2)}`;
+        
+            // Handle payment popup
+            document.getElementById("proceedToPay").addEventListener("click", function() {
+                document.getElementById("popupOverlay").style.display = "block";
+                document.getElementById("paymentPopup").style.display = "block";
+            });
+        
+            document.getElementById("closePopup").addEventListener("click", function() {
+                document.getElementById("popupOverlay").style.display = "none";
+                document.getElementById("paymentPopup").style.display = "none";
+            });
+         });  
+
+
+        function proceedToPayment() {
+            window.location.href = "Buy it.html";
+        }
+        function addToCart() {
+            let product = {
+                name: "Iteams",
+                weight: document.getElementById('weight').options[document.getElementById('weight').selectedIndex].text,
+                quantity: document.getElementById('quantity').value,
+                price: document.getElementById('weight').value
+            };
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push(product);
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            updateCartCount();
+            alert(`Added ${product.quantity} item(s) to your cart!`);
+        }
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            document.getElementById('cart-count').innerText = `(${cart.length})`;
+        }
+
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+
+        function buyNow() {
+        window.location.href = "Buy it.html"; // Redirect to checkout page
+    }
+    
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
+       

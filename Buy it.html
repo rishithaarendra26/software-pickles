@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy It Now</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<style>
+
+/* Centering content */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Styling buttons */
+button {
+    display: block;
+    width: 80%;
+    max-width: 300px;
+    margin: 10px auto;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Different styles for different buttons */
+button:nth-child(1) {
+    background-color: #007bff;
+    color: white;
+}
+
+button:nth-child(2) {
+    background-color: #28a745;
+    color: white;
+}
+
+button.btn-dark {
+    background-color: #343a40;
+    color: white;
+}
+
+/* Button hover effect */
+button:hover {
+    opacity: 0.8;
+}
+
+/* Payment sections styling */
+#upi-id, #qr-scanner {
+    text-align: center;
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    background: #f8f9fa;
+    width: 80%;
+    max-width: 350px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Input field styling */
+input[type="text"] {
+    width: 90%;
+    max-width: 300px;
+    padding: 10px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* QR Code image styling */
+#qr-scanner img {
+    width: 150px;
+    height: 150px;
+    margin-top: 10px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+}
+
+
+</style>
+<body>
+  <nav class="navbar navbar-expand-lg bg-white shadow sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Pickle Shop</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="offer.html">Offers & Promotions</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+             
+                <li class="nav-item"><a class="nav-link" href="track-order.html">Track Your Order</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="cart.html">Cart <span id="cart-count">(0)</span></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    </nav>
+    <h2>Choose your payment method:</h2>
+    <button onclick="showUPIId()">UPI ID</button>
+    <button onclick="showQRScanner()">QR Scanner</button>
+    <button class="cash" onclick="placeOrder('COD')">Cash on Delivery</button>
+    
+    
+    <div id="upi-id" style="display: none;">
+        <h3>Enter your UPI ID</h3>
+        <input type="text" id="upiId" placeholder="Enter UPI ID">
+        <button onclick="makePaymentWithUPIId()">Pay Now</button>
+    </div>
+    
+    <div id="qr-scanner" style="display: none;">
+        <h3>Scan the QR Code</h3>
+        <img src="image/QR Scanner.png" alt="QR Code">
+        <!-- Add QR scanner functionality here -->
+    </div>
+    
+    <script>
+      
+        function showUPIId() {
+            document.getElementById('upi-id').style.display = 'block';
+            document.getElementById('qr-scanner').style.display = 'none';
+        }
+        
+        function showQRScanner() {
+            document.getElementById('upi-id').style.display = 'none';
+            document.getElementById('qr-scanner').style.display = 'block';
+        }
+        
+        function makePaymentWithUPIId() {
+            var upiId = document.getElementById('upiId').value;
+            alert('Payment initiated with UPI ID: ' + upiId);
+            // Add your payment gateway integration code here
+        }
+
+    </script>
+    <script>
+      function redirectToPayment() {
+          window.location.href = "payment.html";
+      }
+  </script>
+    <script>
+      function addToCart() {
+            let product = {
+                name: "Buy it",
+                weight: document.getElementById('weight').options[document.getElementById('weight').selectedIndex].text,
+                quantity: document.getElementById('quantity').value,
+                price: document.getElementById('price').innerText
+            };
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push(product);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            updateCartCount();
+            alert(`Added ${product.quantity} item(s) to your cart!`);
+        }
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            document.getElementById('cart-count').innerText = `(${cart.length})`;
+        }
+
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+
+        function buyNow() {
+        window.location.href = "Buy it.html"; // Redirect to checkout page
+    }
+    </script>
+ <script>
+  function placeOrder(method) {
+      if (method === 'Online') {
+          window.location.href = 'Buy it.html';
+      } else {
+          alert(`Order placed successfully! Payment method: ${method}`);
+          localStorage.removeItem('cart');
+          window.location.href = 'index.html';
+      }
+  }
+  
+  
+</script>
+</body>
+</html>
+

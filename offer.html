@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Pickles</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-white shadow sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Pickle Shop</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                
+                <li class="nav-item"><a class="nav-link" href="offer.html">Offers & Promotions</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="track-order.html">Track Your Order</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="cart.html">Cart <span id="cart-count">(0)</span></a>
+                </li>
+            </ul>
+            
+        </div>
+    </div>
+</nav>
+<div class="container mt-5">
+    <h2>Offers and Promotions</h2>
+    
+    <h3>Veg Pickles offers</h3>
+    <div class="row row-cols-4">
+      <div class="col Zoom-n-rotate"><a href="avakayyaoffer.html"> <img src="image/avakaya_offer.jpg" alt="Avakaya Pickle" ><p>Avakaya Pickle offer</p></a></div>
+      <div class="col Zoom-n-rotate"><a href="lemonoffer.html"><img src="image/lemonoffer.jpg" alt="Lemon Pickle"><p>Lemon Pickle offer</p></a></div>
+      <div class="col Zoom-n-rotate"><a href="gongura pickleoffer.html"><img src="image/gonguraoffer.jpg" alt="gongura pickle"><p>gongura pickle offer</p></a></div>
+      </div>
+      <h3>Powders offers</h3>
+    <div class="row row-cols-4">
+      <div class="col Zoom-n-rotate"><a href="chilli-powderoffer.html"><img src="image/chillpowderoffer.jpg" alt="Chilli Powder"><p>Chilli Powder offer</p></a></div>
+      <div class="col Zoom-n-rotate"><a href="turmeric-powderoffer.html"><img src="image/turmericpowderoffer.jpg" alt="Turmeric Powder"><p>Turmeric Powder offer</p></a></div>
+      <div class="col Zoom-n-rotate"><a href="coconut-garlic-powderoffer.html"><img src="image/Coconut & Garlic Powderoffer.jpg" alt="Coconut & Garlic Powder"><p>Coconut & Garlic Powder offer</p></a></div>
+    </div>
+    
+    <h3>Non-Veg Pickles Offers</h3>
+    <div class="row row-cols-4">
+      <div class="col Zoom-n-rotate"><a href="chicken-pickleoffer.html"><img src="image/chickenoffer.jpg" alt="Chicken Pickle "><p>Chicken Pickle offer</p></a></div>
+      <div class="col Zoom-n-rotate"><a href="boneless-mutton-pickleoffer.html"><img src="image/muttonoffer.jpg" alt="Boneless Mutton Pickle"><p>Boneless Mutton Pickle offer</p></a></div>
+      <div class="col Zoom-n-rotate"><a href="natukodi-chicken-pickleoffer.html"><img src="image/Natukodi Chicken Pickleoffer.jpeg.jpg" alt="Natukodi Chicken Pickle"><p>Natukodi Chicken Pickle offer</p></a></div>
+      </div>
+      <script>
+
+function updatePrice() {
+        let weight = document.getElementById('weight').value; 
+        let quantity = document.getElementById('quantity').value;
+        let totalPrice = weight * quantity;
+        document.getElementById('price').innerText = `Rs. ${totalPrice.toFixed(2)}`;
+    }
+        function addToCart() {
+                let product = {
+                    name: "offer",
+                    weight: document.getElementById('weight').options[document.getElementById('weight').selectedIndex].text,
+                    quantity: document.getElementById('quantity').value,
+                    price: document.getElementById('weight').value
+                };
+    
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                cart.push(product);
+                localStorage.setItem('cart', JSON.stringify(cart));
+    
+                updateCartCount();
+        alert(`Added ${product.quantity} item(s) of ${product.name} to your cart!`);
+    }
+    
+    function updateCartCount() {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        document.getElementById('cart-count').innerText = `(${cart.length})`;
+    }
+    
+            document.addEventListener('DOMContentLoaded', updateCartCount);
+    
+            function buyNow() {
+            window.location.href = "Buy it.html"; // Redirect to checkout page
+        }
+        </script>
+    
+        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    </body>
+    </html>

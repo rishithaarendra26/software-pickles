@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Pickle Shop</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <a href="http://127.0.0.1:5500/Buyit.html"></a>
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Choose Payment Method</h2>
+        <button class="btn btn-dark btn-block" onclick="placeOrder('COD')">Cash on Delivery</button>
+        
+    </div>
+    <script>
+        function placeOrder(method) {
+            if (method === 'Online') {
+                window.location.href = 'Buy it.html';
+            } else {
+                alert(`Order placed successfully! Payment method: ${method}`);
+                localStorage.removeItem('cart');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>
+
+
